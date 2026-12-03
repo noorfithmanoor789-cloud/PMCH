@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - College of Nursing Female-PMCH Nawabshah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #A51C30;
+            --secondary: #7a1524;
+            --accent: #A51C30;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #A51C30, #7a1524);
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            background: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 80%;
+        }
+
+        .page-hero {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+        }
+
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .academics-section {
+            padding: 4rem 2rem;
+        }
+
+        .academics-section:nth-child(even) {
+            background: white;
+        }
+
+        .academics-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-heading h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-heading::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .academic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .academic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+
+        .academic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .academic-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .academic-card h3 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .academic-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.7rem 1.8rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(165, 28, 48, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #7a1524;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.7rem 1.8rem;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            margin-left: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Topic card layout for PPT + Result */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .topic-card .topic-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .topic-card h3 {
+            color: var(--dark);
+            font-size: 1.15rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .topic-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        .topic-actions .btn-primary,
+        .topic-actions .btn-secondary {
+            flex: 1 1 auto;
+            text-align: center;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Footer (same as index page) */
+        footer {
+            background: #0E0E0E;
+            color: #8996A0;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: #A51C30;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #A51C30;
+        }
+
+        .development-team {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            text-align: center;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #8996A0;
+        }
+
+        .footer-section ul li a {
+            color: #FFFFFF !important;
+        }
+
+        .footer-section ul li a:hover {
+            color: #A51C30 !important;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .logo-container {
+                flex-direction: column;
+            }
+
+            .nav-menu a {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .academics-section {
+                padding: 3rem 1rem;
+            }
+
+            .section-heading h2 {
+                font-size: 1.6rem;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-actions .btn-primary,
+            .topic-actions .btn-secondary {
+                flex: 1 1 100%;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="./logo.jpg" alt="College of Nursing Female-PMCH" class="logo-img">
+                <div class="logo-text">
+                    <h1>COLLEGE OF NURSING-PMCH NAWABSHAH</h1>
+                    <p>Excellence in Nursing Education Since Establishment</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#principal">Principal</a></li>
+                <li><a href="index.html#programs">Programs</a></li>
+                <li><a href="index.html#scholarship">Scholarship</a></li>
+                <li><a href="index.html#facilities">Facilities</a></li>
+                <li><a href="index.html#faculty">Faculty</a></li>
+                <li><a href="index.html#exhibition">Exhibition</a></li>
+                <li><a href="academics.html" class="active">Academics</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>Academic Resources</h1>
+        <p>Access topic-wise research workshop presentations, results, digital portfolios, and the online examination system — all in one place.</p>
+    </section>
+
+    <!-- Research Workshop: Topic-wise PPTs & Results -->
+    <section class="academics-section">
+        <div class="academics-container">
+            <div class="section-heading">
+                <h2>Research Workshop – Topic-wise PPTs & Results</h2>
+            </div>
+
+            <div class="topic-grid">
+
+                <!-- Topic 1 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 1</span>
+                    <h3>Abstract and How to Write a Good Abstract</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/presentation/d/1QR5p2okJowZeyIRf7OYOUX8vvzeig84c/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://docs.google.com/document/d/1cF9TiwTRDgRWyEKUpNSJECUbtxfD7l6g/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Topic 2 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 2</span>
+                    <h3>Epidemiological Study Designs</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/document/d/18UmwbzdmJDBTmdaE3K4SyjcMpY9hvPf_/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://docs.google.com/document/d/18UmwbzdmJDBTmdaE3K4SyjcMpY9hvPf_/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Topic 3 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 3</span>
+                    <h3>Literature Review &amp; Conceptual Framework</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/presentation/d/1DxU8fYPq1NluHTgeNOM4bSLVtWRBD5aQ/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://drive.google.com/file/d/1enyuQleTU2Zaxxp3oi5fF-CIWH5B7b43/view?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Topic 4 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 4</span>
+                    <h3>Plagiarism and How to Avoid It</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/presentation/d/1wyAsiapV5h9OqdtxpjPXfiMa9vMLV8Ip/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://docs.google.com/document/d/1angmQcd5RUWhqTLW63ZYxIUz8h4pnSRo/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Topic 5 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 5</span>
+                    <h3>Quantitative Research</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/presentation/d/1weD-CibNDFm0g-magsCPief7sCpRzqVN/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://docs.google.com/document/d/1NYCE0LHeQJqI_A7ZChaylEZ9kQKLxM5E/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Topic 6 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 6</span>
+                    <h3>Steps of Quantitative Research Process</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/presentation/d/11EDDK1C3DNloCGLWJGbRTg0A5kxtH2QK/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://docs.google.com/spreadsheets/d/102_PiWXHuLqJJUiszeQf0WhNPWCskdfJ/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Topic 7 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 7</span>
+                    <h3>Sampling, Calculation and Its Techniques</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/presentation/d/1wxY6Jbk3gYPC4pWJhfK9d83pAMQexHJ2/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://docs.google.com/document/d/12NsfAVH8P6ySl_qVhwFm4xYFsrx6mQgw/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Topic 8 -->
+                <div class="topic-card">
+                    <span class="topic-number">Topic 8</span>
+                    <h3>Qualitative Research</h3>
+                    <div class="topic-actions">
+                        <a href="https://docs.google.com/presentation/d/1NRZDjyjw2-90OtxJLrPdjInkBzo02XgA/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-primary">
+                            <i class="fas fa-file-powerpoint" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> PPT
+                        </a>
+                        <a href="https://docs.google.com/document/d/1UhPJTnZt6iNkPY7K2Qc8KJhZ9sy3nPCQ/edit?usp=drive_link" target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="fas fa-file-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Result
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Portfolio -->
+    <section class="academics-section">
+        <div class="academics-container">
+            <div class="section-heading">
+                <h2>Digital Portfolio</h2>
+            </div>
+
+            <div class="academic-grid">
+                <div class="academic-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Student Digital Portfolio</h3>
+                    <p>Explore the digital portfolio showcasing student work, achievements, and academic progress.</p>
+                    <a href="https://misbhafon.netlify.app/" target="_blank" rel="noopener" class="btn-primary">
+                        <i class="fas fa-external-link-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Open Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Student CV for Internship -->
+    <section class="academics-section">
+        <div class="academics-container">
+            <div class="section-heading">
+                <h2>Student CV for Internship</h2>
+            </div>
+
+            <div class="academic-grid">
+                <div class="academic-card">
+                    <i class="fas fa-id-card"></i>
+                    <h3>Internship CV</h3>
+                    <p>View the student CV prepared for internship applications. You can view it or save it for your records.</p>
+                    <a href="misbhacv.png" target="_blank" rel="noopener" class="btn-primary">
+                        <i class="fas fa-eye" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> See CV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Examination System -->
+    <section class="academics-section">
+        <div class="academics-container">
+            <div class="section-heading">
+                <h2>Online Examination System</h2>
+            </div>
+
+            <div class="academic-grid">
+                <div class="academic-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Online Examination Portal</h3>
+                    <p>Access the college's existing online examination system for assessments and tests.</p>
+                    <a href="https://college-of-nursing-female-nawabshah.vercel.app/" target="_blank" rel="noopener" class="btn-primary">
+                        <i class="fas fa-external-link-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Go to Exam System
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Semester Exam Form -->
+    <section class="academics-section">
+        <div class="academics-container">
+            <div class="section-heading">
+                <h2>Semester Exam Form</h2>
+            </div>
+
+            <div class="academic-grid">
+                <div class="academic-card">
+                    <i class="fas fa-file-signature"></i>
+                    <h3>Student Semester Examination Form</h3>
+                    <p>Students can fill and submit their semester examination form through the PUMHS affiliated portal.</p>
+                    <a href="https://affilated.pumhs.edu.pk/#/session/signin" target="_blank" rel="noopener" class="btn-primary">
+                        <i class="fas fa-external-link-alt" style="font-size: 0.9rem; margin-right: 0.3rem;"></i> Fill Exam Form
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as index page) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3 id="contact">Contact Information</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> College of Nursing Female-PMCH, Nawabshah</p>
+                    <p><i class="fas fa-phone"></i> +92-XXX-XXXXXXX</p>
+                    <p><i class="fas fa-envelope"></i> info@nursingcollege-pmch.edu.pk</p>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="list-style: none;">
+                    <li><a href="index.html" style="color: #FFFFFF; text-decoration: none;">Home</a></li>
+                    <li><a href="index.html#about" style="color: #FFFFFF; text-decoration: none;">About</a></li>
+                    <li><a href="index.html#principal" style="color: #FFFFFF; text-decoration: none;">Principal</a></li>
+                    <li><a href="index.html#programs" style="color: #FFFFFF; text-decoration: none;">Programs</a></li>
+                    <li><a href="index.html#scholarship" style="color: #FFFFFF; text-decoration: none;">Scholarship</a></li>
+                    <li><a href="index.html#facilities" style="color: #FFFFFF; text-decoration: none;">Facilities</a></li>
+                    <li><a href="index.html#faculty" style="color: #FFFFFF; text-decoration: none;">Faculty</a></li>
+                    <li><a href="index.html#exhibition" style="color: #FFFFFF; text-decoration: none;">Exhibition</a></li>
+                    <li><a href="index.html#it-web-exhibition" style="color: #FFFFFF; text-decoration: none;">IT Web Exhibition</a></li>
+                    <li><a href="academics.html" style="color: #FFFFFF; text-decoration: none;">Academics</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>Affiliated With,PUMHSW SBA, SINDH, PAKISTAN Designed By MISBAH KAZI</p>
+        </div>
+    </footer>
+
+</body>
+</html>

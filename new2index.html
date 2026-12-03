@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College of Nursing Female-PMCH - Excellence in Nursing Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Previous CSS remains the same, adding new styles below */
+        
+        /* Enhanced Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(-30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .fade-in2 {
+            color: black;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .zoom-in.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* New Exhibition Section Styles */
+        .exhibition-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .exhibition-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .exhibition-section {
+            position: relative;
+            color: white;
+            padding: 5rem 2rem;
+            overflow: hidden;
+        }
+
+        .exhibition-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            border-radius: 0;
+        }
+
+        .exhibition-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .exhibition-slide.active {
+            opacity: 1;
+        }
+
+        .exhibition-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45); /* darken for readability */
+            z-index: 1;
+        }
+
+        .section-container {
+            position: relative;
+            z-index: 2; /* ensure text is on top of images */
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .exhibition-description {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .exhibition-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .exhibition-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* IT Web Exhibition Section */
+        .it-web-exhibition-section {
+            background: linear-gradient(135deg, #A51C30 0%, #7a1524 100%);
+            position: relative;
+            color: white;
+            padding: 5rem 2rem;
+            overflow: hidden;
+        }
+
+        .it-web-exhibition-section .exhibition-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            border-radius: 0;
+        }
+
+        .it-web-exhibition-section .exhibition-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .it-web-exhibition-section .exhibition-slide.active {
+            opacity: 1;
+        }
+
+        .it-web-exhibition-section .exhibition-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+        .it-web-exhibition-section .section-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .it-web-exhibition-section .exhibition-description {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        /* Enhanced CTA Button with Bounce Animation */
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease, transform 0.3s ease, background 2s ease;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            background: #7a1524;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.6);
+            animation: bounce 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 60%, 100% {
+                transform: translateY(-3px) scale(1.05);
+            }
+            40% {
+                transform: translateY(-6px) scale(1.05);
+            }
+            80% {
+                transform: translateY(-2px) scale(1.05);
+            }
+        }
+
+        /* Enhanced Show More Button */
+        .show-more {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease, transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .show-more::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .show-more:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            animation: bounce 0.5s ease;
+        }
+
+        .show-more:hover::before {
+            left: 100%;
+        }
+
+        /* Scholarship Section Styles */
+        .scholarship-section {
+            background: linear-gradient(135deg, #A51C30 0%, #7a1524 100%);
+            padding: 5rem 2rem;
+            color: white;
+        }
+
+        .scholarship-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .scholarship-image {
+            text-align: center;
+        }
+
+        .scholarship-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .scholarship-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .scholarship-info {
+            padding: 2rem;
+        }
+
+        .scholarship-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .scholarship-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .scholarship-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .scholarship-features li:last-child {
+            border-bottom: none;
+        }
+
+        .scholarship-features i {
+            color: #f0c0c6;
+            font-size: 1.2rem;
+        }
+
+        .scholarship-amount {
+            background: rgba(255,255,255,0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .scholarship-amount h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #f5d0d4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Enhanced Carousel Buttons */
+        .carousel-btn {
+            background: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease, transform 0.3s ease;
+            font-size: 1.2rem;
+            color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .carousel-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: var(--primary);
+            color: white;
+            animation: bounce 0.5s ease;
+        }
+
+        .carousel-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Enhanced Navigation Links */
+        .nav-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 80%;
+        }
+
+        /* Enhanced Card Hover Effects */
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        /* Enhanced Faculty Cards */
+        .faculty-slide {
+            min-width: 100%;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faculty-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .faculty-slide:hover::before {
+            left: 100%;
+        }
+
+        /* Stagger animations for cards and facilities */
+        .card, .facility-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .card.active, .facility-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Delay for staggered effect */
+        .card:nth-child(1) { transition-delay: 0.1s; }
+        .card:nth-child(2) { transition-delay: 0.2s; }
+        .card:nth-child(3) { transition-delay: 0.3s; }
+        
+        .facility-card:nth-child(1) { transition-delay: 0.1s; }
+        .facility-card:nth-child(2) { transition-delay: 0.2s; }
+        .facility-card:nth-child(3) { transition-delay: 0.3s; }
+        .facility-card:nth-child(4) { transition-delay: 0.4s; }
+        .facility-card:nth-child(5) { transition-delay: 0.5s; }
+        .facility-card:nth-child(6) { transition-delay: 0.6s; }
+        
+        /* Faculty carousel animation */
+        .faculty-slide {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .faculty-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Rest of the CSS remains the same */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #A51C30;
+            --secondary: #7a1524;
+            --accent: #A51C30;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #A51C30, #7a1524);
+            --aesthetic-blue: linear-gradient(135deg, #A51C30 0%, #7a1524 100%);
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            background: white;
+        }
+
+        .logo-text {
+            text-align: left;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Principal Section */
+        .principal {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .principal-img {
+            text-align: center;
+        }
+
+        .principal-img img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .principal-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .principal-content p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Cards Section */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card-content p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        /* Facilities Section */
+        .facilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .facility-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .facility-img {
+            height: 200px;
+            overflow: hidden;
+            text-align: center;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .facility-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .facility-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .facility-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .more-info {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            text-align: left;
+        }
+
+        /* Faculty Carousel Section */
+        .faculty-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #A51C30 0%, #7a1524 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .faculty-carousel {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .faculty-image {
+            flex: 0 0 300px;
+            text-align: center;
+        }
+
+        .faculty-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .faculty-info {
+            flex: 1;
+        }
+
+        .faculty-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .faculty-position {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .faculty-qualification {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .faculty-experience {
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .faculty-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Carousel Navigation */
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* About Section */
+        .about-content {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+        }
+
+        .about-content p {
+            color:black;
+            font-weight: 400;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 10px
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0E0E0E;
+            color: #8996A0;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: #A51C30;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #A51C30;
+        }
+
+        .development-team {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            text-align: center;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #8996A0;
+        }
+
+        /* Footer link colors */
+        .footer-section ul li a {
+            color: #FFFFFF !important;
+        }
+
+        .footer-section ul li a:hover {
+            color: #A51C30 !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .logo-container {
+                flex-direction: column;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .principal {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .faculty-slide {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .faculty-image {
+                flex: 0 0 auto;
+            }
+
+            .faculty-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .scholarship-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="header-container">
+        <div class="logo-container">
+            <img src="./logo.jpg" alt="College of Nursing Female-PMCH" class="logo-img">
+            <div class="logo-text">
+                <h1>COLLEGE OF NURSING-PMCH NAWABSHAH</h1>
+                <p>Excellence in Nursing Education Since Establishment</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#principal">Principal</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#scholarship">Scholarship</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#faculty">Faculty</a></li>
+            <li><a href="#exhibition">Exhibition</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-slideshow">
+        <div class="hero-slide active" style="background-image: url('./image1.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./image2.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./image3.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./image4.jpg');"></div>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <h2 class="fade-in">Shaping the Future of Healthcare</h2>
+        <p class="fade-in">Providing world-class nursing education with state-of-the-art facilities and experienced
+            faculty</p>
+        <a href="#programs" class="cta-button zoom-in">Explore Programs</a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="section-container">
+        <div class="section-title">
+            <h2 class="fade-in">About Our College</h2>
+        </div>
+        <div class="about-content" style="background-image: url('./image1.jpg'); ">
+            <h3 class="fade-in">Welcome to College of Nursing Female-PMCH</h3>
+            <p class="fade-in">We are a premier institution dedicated to excellence in nursing education. Our college
+                has been at the forefront of producing highly skilled and compassionate nursing professionals who serve
+                communities with dedication and expertise.</p>
+            <p class="fade-in">With state-of-the-art facilities, experienced faculty, and a comprehensive curriculum, we
+                prepare our students to meet the challenges of modern healthcare while upholding the highest standards
+                of patient care and professional ethics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Principal's Message -->
+<section id="principal">
+    <div class="section-container">
+        <div class="section-title">
+            <h2 class="fade-in">Principal's Message</h2>
+        </div>
+        <div class="principal">
+            <div class="principal-img">
+                <img src="./Principal.jpg" alt="Principal Photo" class="zoom-in">
+            </div>
+            <div class="principal-content">
+                <h3 class="fade-in">Message from Our Principal</h3>
+                <p class="fade-in">"Welcome to the College of Nursing Female-PMCH, where we are committed to excellence
+                    in nursing education. Our institution stands as a beacon of knowledge, compassion, and professional
+                    development. We strive to produce competent nurses who will serve humanity with dedication and make
+                    significant contributions to healthcare."</p>
+                <p class="fade-in">"Our vision is to create healthcare leaders who embody the true spirit of nursing -
+                    care, compassion, and commitment. We provide an environment that fosters academic excellence,
+                    professional growth, and personal development."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Degree Programs -->
+<section id="programs">
+    <div class="section-container">
+        <div class="section-title">
+            <h2 class="fade-in">Academic Programs</h2>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <div class="card-img">
+                    <img src="./Program1.jpg" alt="BSN Program" class="zoom-in">
+                </div>
+                <div class="card-content">
+                    <h3>BSN - Generic 4-Year Program</h3>
+                    <p>Comprehensive bachelor's degree in nursing sciences with modern curriculum and hands-on
+                        training.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="./Program2.jpg" alt="Midwifery Program" class="zoom-in">
+                </div>
+                <div class="card-content">
+                    <h3>Midwifery Program</h3>
+                    <p>Specialized training in maternal and child healthcare with focus on modern techniques.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="./Program3.jpg" alt="Post-RN BSN" class="zoom-in">
+                </div>
+                <div class="card-content">
+                    <h3>Post-RN BSN</h3>
+                    <p>Advanced nursing education for registered nurses to enhance their clinical skills.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Scholarship Program -->
+<section class="scholarship-section" id="scholarship">
+    <div class="section-container">
+        <div class="section-title">
+            <h2 class="fade-in" style="color: white;">Scholarship Program</h2>
+        </div>
+        <div class="scholarship-content">
+            <div class="scholarship-image">
+                <img src="./scholarship.jpg" alt="Scholarship Program" class="zoom-in">
+            </div>
+            <div class="scholarship-info">
+                <h3 class="fade-in">BSN Scholarship Opportunity</h3>
+                <p class="fade-in" style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem;">
+                    We offer a monthly scholarship of Rs. 30,000 for BSN students. In this program, you will receive
+                    comprehensive nursing training, clinical practice, and professional development opportunities. We
+                    provide quality education and prepare you for a successful career in the healthcare sector.
+                </p>
+
+                <div class="scholarship-amount fade-in">
+                    <h4>Monthly Scholarship</h4>
+                    <div class="amount">30,000.00 PKR</div>
+                    <p>For BSN Program Students</p>
+                </div>
+
+                <ul class="scholarship-features">
+                    <li class="fade-in">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Monthly financial support of Rs 30,000</span>
+                    </li>
+                    <li class="fade-in">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Comprehensive nursing education</span>
+                    </li>
+                    <li class="fade-in">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Hands-on clinical training</span>
+                    </li>
+                    <li class="fade-in">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Professional development opportunities</span>
+                    </li>
+                    <li class="fade-in">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Career guidance and mentorship</span>
+                    </li>
+                </ul>
+
+                <a href="https://sts.org.pk/NursingAdmissions.aspx?utm_source=chatgpt.com" target="_blank" rel="noopener" class="show-more zoom-in" style="margin-top: 2rem; display: inline-block; text-decoration: none;">Apply for Scholarship</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities -->
+<section id="facilities">
+    <div class="section-container">
+        <div class="section-title">
+            <h2 class="fade-in">Our Facilities</h2>
+        </div>
+        <div class="facilities">
+            <!-- Computer Lab -->
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="./Computer Lab 1.jpg" alt="Computer Lab" class="zoom-in">
+                </div>
+                <div class="facility-info">
+                    <h3>Computer Laboratory</h3>
+                    <p>State-of-the-art computer lab with latest technology and software for nursing students.</p>
+                    <button class="show-more">More Info</button>
+                    <div class="more-info">
+                        <p>Our computer lab is equipped with modern systems, high-speed internet, and specialized
+                            software for nursing education and research.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library -->
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="./Library 1.jpg" alt="Library" class="zoom-in">
+                </div>
+                <div class="facility-info">
+                    <h3>College Library</h3>
+                    <p>Comprehensive collection of books from famous writers for BSN-Generic program.</p>
+                    <button class="show-more">More Info</button>
+                    <div class="more-info">
+                        <p>Our library boasts an extensive collection including works by renowned nursing authors,
+                            research journals, and digital resources.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hostel -->
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="./Hostel 1.jpg" alt="Hostel" class="zoom-in">
+                </div>
+                <div class="facility-info">
+                    <h3>Student Hostel</h3>
+                    <p>Clean and best environment hostel facilities with modern amenities.</p>
+                    <button class="show-more">More Info</button>
+                    <div class="more-info">
+                        <p>Our hostel provides comfortable accommodation with modern amenities, 24/7 security, and a
+                            supportive environment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Park -->
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="./Park 1.jpg" alt="College Park" class="zoom-in">
+                </div>
+                <div class="facility-info">
+                    <h3>College Park</h3>
+                    <p>Fresh air and beautiful surroundings for good health and peaceful environment.</p>
+                    <button class="show-more">More Info</button>
+                    <div class="more-info">
+                        <p>Our college park provides a serene environment where students can relax, study, and enjoy
+                            nature.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canteen -->
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="./Canteen.jpg" alt="Canteen" class="zoom-in">
+                </div>
+                <div class="facility-info">
+                    <h3>College Canteen</h3>
+                    <p>Canteen with healthy food options available for hostel residents.</p>
+                    <button class="show-more">More Info</button>
+                    <div class="more-info">
+                        <p>Quality food services ensuring nutrition and taste for our students with variety of healthy
+                            options.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classrooms -->
+            <div class="facility-card">
+                <div class="facility-img">
+                    <img src="./Classroom 1.jpg" alt="Classrooms" class="zoom-in">
+                </div>
+                <div class="facility-info">
+                    <h3>Modern Classrooms</h3>
+                    <p>Modern classrooms with advanced teaching facilities and interactive learning environment.</p>
+                    <button class="show-more">More Info</button>
+                    <div class="more-info">
+                        <p>Our classrooms are equipped with modern teaching aids, comfortable seating, and excellent
+                            acoustics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Faculty Members Section with Carousel -->
+<section class="faculty-section" id="faculty">
+    <div class="section-container">
+        <div class="section-title">
+            <h2 class="fade-in">Meet Our Faculty</h2>
+            <p style="color: white; font-size: 1.2rem;" class="fade-in">Dedicated professionals shaping future
+                healthcare leaders</p>
+        </div>
+
+        <div class="faculty-carousel">
+            <div class="carousel-container">
+                <!-- Slide 1 -->
+                <div class="faculty-slide active">
+                    <div class="faculty-image">
+                        <img src="./Abdul.jpg" alt="Abdul Haque Khoso" class="zoom-in">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Abdul Haque Khoso</h3>
+                        <p class="faculty-position">Nursing Lecturer</p>
+                        <p class="faculty-qualification">Ph.D, MSN, BSN</p>
+                        <div class="faculty-experience">13 Years Teaching Experience</div>
+                        <p class="faculty-description">
+                            Expert in nursing sciences with numerous publications. Dedicated to student success and
+                            academic excellence.
+                            Specialized in advanced nursing practices and research methodology. Committed to fostering
+                            critical thinking
+                            and clinical competence in future nursing professionals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="faculty-slide">
+                    <div class="faculty-image">
+                        <img src="./Zahid Hussain Chandio.jpg" alt="Zahid Hussain Chandio" class="zoom-in">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>ZAHID HUSSAIN CHANDIO</h3>
+                        <p class="faculty-position">Nursing Instructor BPS-17</p>
+                        <p class="faculty-qualification">MS Public Health, BS Nursing</p>
+                        <div class="faculty-experience">8 Years Teaching Experience</div>
+                        <p class="faculty-description">
+                            Specialized in public health nursing with excellent teaching methodology and student
+                            mentoring skills.
+                            Focuses on community health initiatives and preventive healthcare strategies. Passionate
+                            about
+                            integrating public health principles into nursing education.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="faculty-slide">
+                    <div class="faculty-image">
+                        <img src="./Abdul Falah Dahri.jpg" alt="Abdul Falah Dahri" class="zoom-in">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Abdul Falah Dahri</h3>
+                        <p class="faculty-position">Clinical Instructor BPS-17</p>
+                        <p class="faculty-qualification">Post RN, BSN</p>
+                        <div class="faculty-experience">7 Years Teaching Experience</div>
+                        <p class="faculty-description">
+                            Expert in clinical nursing with practical approach to teaching and student development.
+                            Specializes in hands-on clinical training and simulation-based learning. Dedicated to
+                            bridging the gap between theoretical knowledge and practical application in healthcare
+                            settings.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="faculty-slide">
+                    <div class="faculty-image">
+                        <img src="./Manzoor Ahmed.jpg" alt="Manzoor Ahmed" class="zoom-in">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Manzoor Ahmed</h3>
+                        <p class="faculty-position">Nursing Instructor</p>
+                        <p class="faculty-qualification">MSN, BSN, CRCP</p>
+                        <div class="faculty-experience">5 Years Teaching Experience</div>
+                        <p class="faculty-description">
+                            Known for innovative teaching methods and excellent communication skills with students.
+                            Specializes in cardiac care nursing and emergency response training. Implements modern
+                            educational technologies to enhance learning experiences and student engagement.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="faculty-slide">
+                    <div class="faculty-image">
+                        <img src="./Rashida Ahsanullah.jpg" alt="Rashida Ahsanullah" class="zoom-in">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Rashida Ahsanullah</h3>
+                        <p class="faculty-position">Lecturer</p>
+                        <p class="faculty-qualification">BSN</p>
+                        <div class="faculty-experience">16 Years Teaching Experience</div>
+                        <p class="faculty-description">
+                            Highly experienced educator with passion for nursing education and student mentorship.
+                            Expertise in foundational nursing principles and professional development. Committed to
+                            creating supportive learning environments that foster academic and personal growth.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 6 -->
+                <div class="faculty-slide">
+                    <div class="faculty-image">
+                        <img src="./Tahira Yasmin.jpg" alt="Tahira Yasmin" class="zoom-in">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Tahira Yasmin</h3>
+                        <p class="faculty-position">Clinical Instructor</p>
+                        <p class="faculty-qualification">LHV-Nurse Midwife (General Nursing) Post graduation post RN</p>
+                        <div class="faculty-experience">25 Years Teaching Experience</div>
+                        <p class="faculty-description">
+                            Vast experience in midwifery and clinical instruction, dedicated to shaping future
+                            healthcare professionals.
+                            Specialized in maternal and child health nursing. Passionate about preserving traditional
+                            midwifery
+                            knowledge while integrating modern evidence-based practices.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Navigation -->
+        <div class="carousel-nav">
+            <button class="carousel-btn prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="carousel-dots">
+                <div class="dot active" data-slide="0"></div>
+                <div class="dot" data-slide="1"></div>
+                <div class="dot" data-slide="2"></div>
+                <div class="dot" data-slide="3"></div>
+                <div class="dot" data-slide="4"></div>
+                <div class="dot" data-slide="5"></div>
+            </div>
+
+            <button class="carousel-btn next-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Exhibition Section -->
+<section class="exhibition-section" id="exhibition">
+    <div class="exhibition-slideshow">
+        <div class="exhibition-slide active" style="background-image: url('./exhibition1.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./exhibition2.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./exhibition3.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./exhibition4.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./exhibition5.jpg');"></div>
+        <div class="exhibition-overlay"></div>
+    </div>
+
+    <div class="section-container">
+        <div class="section-title fade-in">
+            <h2 style="color:white;">Fundamentals of Nursing Exhibition</h2>
+        </div>
+
+        <div class="exhibition-description fade-in">
+            <p>
+                Every year, our college organizes an exhibition to enhance students' learning and knowledge. In this
+                exhibition, students represent various nursing topics through their projects and models.
+            </p>
+            <p>
+                Recently, an exhibition on Fundamentals of Nursing was held at our college. It was a very knowledgeable
+                and enriching experience for all of us. We learned many new things and truly enjoyed participating. Our
+                teachers asked several questions related to our topics, and we confidently answered them. They also
+                shared valuable information with us and appreciated our efforts.
+            </p>
+            <p>
+                As first-year students, this experience has greatly increased our confidence and motivation to perform
+                even better in the future, InshaaAllah. We are especially thankful to Sir Zahid Hussain Chandio, whose
+                guidance and continuous support played a major role in our success. Because of him, we were able to
+                perform our best and gain this wonderful experience.
+            </p>
+        </div>
+
+        <div class="exhibition-nav">
+            <div class="exhibition-dots">
+                <div class="exhibition-dot active" data-slide="0"></div>
+                <div class="exhibition-dot" data-slide="1"></div>
+                <div class="exhibition-dot" data-slide="2"></div>
+                <div class="exhibition-dot" data-slide="3"></div>
+                <div class="exhibition-dot" data-slide="4"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IT Web Exhibition Section -->
+<section class="it-web-exhibition-section" id="it-web-exhibition">
+    <div class="exhibition-slideshow">
+        <div class="exhibition-slide active" style="background-image: url('./itexhibition1.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./itexhibition2.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./itexhibition3.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./itexhibition4.jpg');"></div>
+        <div class="exhibition-slide" style="background-image: url('./itexhibition5.jpg');"></div>
+        <div class="exhibition-overlay"></div>
+    </div>
+
+    <div class="section-container">
+        <div class="section-title fade-in">
+            <h2 style="color:white;">IT Web Development Exhibition</h2>
+        </div>
+
+        <div class="exhibition-description fade-in">
+            <p>
+                Our college proudly presents the IT Web Development Exhibition, showcasing the technological prowess and 
+                digital innovation of our students. This exhibition highlights how technology is transforming healthcare 
+                education and practice.
+            </p>
+            <p>
+                In this exhibition, students demonstrated various web development projects, including healthcare applications, 
+                educational platforms, and interactive learning tools. These projects reflect the integration of technology 
+                with nursing education, preparing our students for the digital future of healthcare.
+            </p>
+            <p>
+                The exhibition featured innovative web solutions developed by our talented students, who worked diligently 
+                to create user-friendly interfaces and functional applications. This experience has enhanced their technical 
+                skills while reinforcing the importance of technology in modern healthcare delivery.
+            </p>
+            <p>
+                We extend our special thanks to our IT faculty and mentors (Sir Raheel Noor Chandio) who guided our students throughout this journey, 
+                helping them transform their ideas into reality and showcasing the potential of technology in nursing education.
+            </p>
+        </div>
+
+        <div class="exhibition-nav">
+            <div class="exhibition-dots">
+                <div class="exhibition-dot active" data-slide="0"></div>
+                <div class="exhibition-dot" data-slide="1"></div>
+                <div class="exhibition-dot" data-slide="2"></div>
+                <div class="exhibition-dot" data-slide="3"></div>
+                <div class="exhibition-dot" data-slide="4"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3 class="fade-in" id="contact">Contact Information</h3>
+            <div class="contact-info">
+                <p class="fade-in2"><i class="fas fa-map-marker-alt"></i> College of Nursing Female-PMCH, Nawabshah</p>
+                <p class="fade-in2"><i class="fas fa-phone"></i> +92-XXX-XXXXXXX</p>
+                <p class="fade-in2"><i class="fas fa-envelope"></i> info@nursingcollege-pmch.edu.pk</p>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3 class="fade-in">Quick Links</h3>
+            <ul style="list-style: none;">
+                <li><a href="#home" style="color: #FFFFFF; text-decoration: none;" class="fade-in">Home</a></li>
+                <li><a href="#about" style="color: #FFFFFF; text-decoration: none;" class="fade-in">About</a></li>
+                <li><a href="#principal" style="color: #FFFFFF; text-decoration: none;" class="fade-in">Principal</a></li>
+                <li><a href="#programs" style="color: #FFFFFF; text-decoration: none;" class="fade-in">Programs</a></li>
+                <li><a href="#scholarship" style="color: #FFFFFF; text-decoration: none;" class="fade-in">Scholarship</a>
+                </li>
+                <li><a href="#facilities" style="color: #FFFFFF; text-decoration: none;" class="fade-in">Facilities</a>
+                </li>
+                <li><a href="#faculty" style="color: #FFFFFF; text-decoration: none;" class="fade-in">Faculty</a></li>
+                <li><a href="#exhibition" style="color: #FFFFFF; text-decoration: none;" class="fade-in">Exhibition</a>
+                </li>
+                <li><a href="#it-web-exhibition" style="color: #FFFFFF; text-decoration: none;" class="fade-in">IT Web Exhibition</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>Affiliated with,PUMHSW SBA, SINDH, PAKISTAN Designed By Misbah Kazi</p>
+    </div>
+</footer>
+
+<script>
+    // Animation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add active class to elements with animation classes
+        const animatedElements = document.querySelectorAll('.fade-in, .zoom-in, .card, .facility-card');
+
+        // Function to check if element is in viewport
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.9
+            );
+        }
+
+        // Function to handle scroll animations
+        function handleScrollAnimations() {
+            animatedElements.forEach(element => {
+                if (isInViewport(element) && !element.classList.contains('active')) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        // Initial check for elements in viewport
+        handleScrollAnimations();
+
+        // Check on scroll
+        window.addEventListener('scroll', handleScrollAnimations);
+
+        // Add active class to elements already in viewport
+        setTimeout(() => {
+            animatedElements.forEach(element => {
+                if (isInViewport(element)) {
+                    element.classList.add('active');
+                }
+            });
+        }, 100);
+    });
+
+    // Hero Slideshow
+    let currentHeroSlide = 0;
+    const heroSlides = document.querySelectorAll('.hero-slide');
+
+    function showHeroSlide(n) {
+        heroSlides.forEach(slide => slide.classList.remove('active'));
+        currentHeroSlide = (n + heroSlides.length) % heroSlides.length;
+        heroSlides[currentHeroSlide].classList.add('active');
+    }
+
+    setInterval(() => {
+        showHeroSlide(currentHeroSlide + 1);
+    }, 5000);
+
+    // Exhibition Slideshow
+    let currentExhibitionSlide = 0;
+    const exhibitionSlides = document.querySelectorAll('.exhibition-slide');
+    const exhibitionDots = document.querySelectorAll('.exhibition-dot');
+
+    function showExhibitionSlide(n) {
+        exhibitionSlides.forEach(slide => slide.classList.remove('active'));
+        exhibitionDots.forEach(dot => dot.classList.remove('active'));
+
+        currentExhibitionSlide = (n + exhibitionSlides.length) % exhibitionSlides.length;
+        exhibitionSlides[currentExhibitionSlide].classList.add('active');
+        exhibitionDots[currentExhibitionSlide].classList.add('active');
+    }
+
+    // Exhibition dot click event
+    exhibitionDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showExhibitionSlide(index);
+        });
+    });
+
+    // Auto slide exhibition every 4 seconds
+    setInterval(() => {
+        showExhibitionSlide(currentExhibitionSlide + 1);
+    }, 4000);
+
+    // IT Web Exhibition Slideshow
+    let currentITExhibitionSlide = 0;
+    const itExhibitionSlides = document.querySelectorAll('.it-web-exhibition-section .exhibition-slide');
+    const itExhibitionDots = document.querySelectorAll('.it-web-exhibition-section .exhibition-dot');
+
+    function showITExhibitionSlide(n) {
+        itExhibitionSlides.forEach(slide => slide.classList.remove('active'));
+        itExhibitionDots.forEach(dot => dot.classList.remove('active'));
+
+        currentITExhibitionSlide = (n + itExhibitionSlides.length) % itExhibitionSlides.length;
+        itExhibitionSlides[currentITExhibitionSlide].classList.add('active');
+        itExhibitionDots[currentITExhibitionSlide].classList.add('active');
+    }
+
+    // IT Exhibition dot click event
+    itExhibitionDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showITExhibitionSlide(index);
+        });
+    });
+
+    // Auto slide IT exhibition every 4 seconds
+    setInterval(() => {
+        showITExhibitionSlide(currentITExhibitionSlide + 1);
+    }, 4000);
+
+    // Faculty Carousel Functionality
+    const carousel = document.querySelector('.carousel-container');
+    const slides = document.querySelectorAll('.faculty-slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    // Update carousel position
+    function updateCarousel() {
+        carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+        // Update dots
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+
+        // Update slide animations
+        slides.forEach((slide, index) => {
+            if (index === currentSlide) {
+                slide.classList.add('active');
+                // Trigger image animations
+                const images = slide.querySelectorAll('.zoom-in');
+                images.forEach(img => {
+                    img.classList.add('active');
+                });
+            } else {
+                slide.classList.remove('active');
+            }
+        });
+    }
+
+    // Next slide
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateCarousel();
+    }
+
+    // Previous slide
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+    }
+
+    // Dot click event
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            currentSlide = index;
+            updateCarousel();
+        });
+    });
+
+    // Button event listeners
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Auto slide every 8 seconds
+    setInterval(nextSlide, 8000);
+
+    // Show more functionality
+    document.querySelectorAll('.show-more').forEach(button => {
+        button.addEventListener('click', function() {
+            const moreInfo = this.nextElementSibling;
+            if (moreInfo.style.display === 'block') {
+                moreInfo.style.display = 'none';
+                this.textContent = 'More Info';
+            } else {
+                moreInfo.style.display = 'block';
+                this.textContent = 'Less Info';
+            }
+        });
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Active navigation link highlighting
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop - 60) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
